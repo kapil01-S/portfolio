@@ -1,7 +1,14 @@
 import { GoogleGenAI } from '@google/genai'
 import { timingSafeEqual } from 'node:crypto'
-import { mkdir, readFile, writeFile } from 'node:fs/promises'
-import { dirname, resolve } from 'node:path'
+import {
+  deleteStoredMessage as deleteStoredMessageRecord,
+  insertStoredMessage,
+  listStoredMessages,
+  MessageStoreError,
+  type StoredMessage,
+} from './messageStore.ts'
+
+export type { StoredMessage }
 
 export interface ContactPayload {
   name?: string
@@ -11,18 +18,6 @@ export interface ContactPayload {
   website?: string
 }
 
-export interface StoredMessage {
-  id: string
-  createdAt: string
-  name: string
-  email: string
-  topic: string
-  message: string
-  aiTag?: string
-  emailed: boolean
-  provider: 'resend' | 'web3forms' | 'local-only'
-}
-
 export interface ContactEnvConfig {
   geminiApiKey?: string
   resendApiKey?: string
@@ -30,6 +25,7 @@ export interface ContactEnvConfig {
   web3FormsKey?: string
   toEmail?: string
   adminSecret?: string
+  databaseUrl?: string
 }
 
 export interface ContactServiceResult {
@@ -44,20 +40,8 @@ export interface ContactServiceResult {
   }
 }
 
-const MESSAGES_FILE = resolve(process.cwd(), 'server', 'data', 'messages.json')
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 const MESSAGE_ID_REGEX = /^msg-\d+-[a-z0-9]{4,12}$/
-
-let fileWriteQueue: Promise<void> = Promise.resolve()
-
-function withFileLock<T>(task: () => Promise<T>): Promise<T> {
-  const next = fileWriteQueue.then(task, task)
-  fileWriteQueue = next.then(
-    () => undefined,
-    () => undefined
-  )
-  return next
-}
 
 async function classifyInquiry(
   name: string,
@@ -82,30 +66,6 @@ async function classifyInquiry(
   } catch {
     return undefined
   }
-}
-
-async function readMessagesUnlocked(): Promise<StoredMessage[]> {
-  try {
-    const raw = await readFile(MESSAGES_FILE, 'utf8')
-    const parsed = JSON.parse(raw)
-    return Array.isArray(parsed) ? (parsed as StoredMessage[]) : []
-  } catch {
-    return []
-  }
-}
-
-async function saveMessageLocally(entry: StoredMessage): Promise<boolean> {
-  return withFileLock(async () => {
-    try {
-      await mkdir(dirname(MESSAGES_FILE), { recursive: true })
-      const existing = await readMessagesUnlocked()
-      existing.unshift(entry)
-      await writeFile(MESSAGES_FILE, JSON.stringify(existing, null, 2), 'utf8')
-      return true
-    } catch {
-      return false
-    }
-  })
 }
 
 async function sendViaResend(
@@ -250,14 +210,14 @@ export async function handleContactRequest(
     }
   }
 
-  const savedLocally = await saveMessageLocally(entry)
+  const savedLocally = await insertStoredMessage(entry, config.databaseUrl)
 
   if (!entry.emailed && !savedLocally) {
     return {
       status: 503,
       body: {
         error:
-          'Message delivery is not configured on this server yet. Please use the email address on the left.',
+          'Message delivery is currently unavailable on this server. Please use the email address on the left.',
       },
     }
   }
@@ -274,20 +234,17 @@ export async function handleContactRequest(
   }
 }
 
-export async function readSavedMessages(): Promise<StoredMessage[]> {
-  return readMessagesUnlocked()
+export async function readSavedMessages(
+  databaseUrl?: string
+): Promise<StoredMessage[]> {
+  return listStoredMessages(databaseUrl)
 }
 
-export async function deleteSavedMessage(id: string): Promise<boolean> {
-  return withFileLock(async () => {
-    const existing = await readMessagesUnlocked()
-    const filtered = existing.filter((msg) => msg.id !== id)
-    if (filtered.length === existing.length) return false
-
-    await mkdir(dirname(MESSAGES_FILE), { recursive: true })
-    await writeFile(MESSAGES_FILE, JSON.stringify(filtered, null, 2), 'utf8')
-    return true
-  })
+export async function deleteSavedMessage(
+  id: string,
+  databaseUrl?: string
+): Promise<boolean> {
+  return deleteStoredMessageRecord(id, databaseUrl)
 }
 
 export function isValidAdminSecret(
@@ -310,13 +267,14 @@ export async function handleInboxRequest(options: {
   path: string
   providedSecret?: string
   configuredSecret?: string
+  databaseUrl?: string
 }): Promise<{ status: number; body: unknown }> {
   if (!(options.configuredSecret || '').trim()) {
     return {
       status: 403,
       body: {
         error:
-          'Owner inbox is locked. Set ADMIN_SECRET in your .env file to enable access.',
+          'Owner inbox is locked. Configure the owner passphrase on the server to enable access.',
       },
     }
   }
@@ -328,24 +286,39 @@ export async function handleInboxRequest(options: {
     }
   }
 
-  if (options.method === 'GET') {
-    const messages = await readSavedMessages()
-    return { status: 200, body: { count: messages.length, messages } }
-  }
-
-  if (options.method === 'DELETE') {
-    const rawId = decodeURIComponent(
-      options.path.replace('/api/messages/', '').trim()
-    )
-    if (!MESSAGE_ID_REGEX.test(rawId)) {
-      return { status: 400, body: { error: 'Invalid message ID format.' } }
+  try {
+    if (options.method === 'GET') {
+      const messages = await readSavedMessages(options.databaseUrl)
+      return { status: 200, body: { count: messages.length, messages } }
     }
-    const deleted = await deleteSavedMessage(rawId)
-    if (!deleted) {
-      return { status: 404, body: { error: 'Message not found.' } }
-    }
-    return { status: 200, body: { ok: true, id: rawId } }
-  }
 
-  return { status: 405, body: { error: 'Method not allowed.' } }
+    if (options.method === 'DELETE') {
+      const rawId = decodeURIComponent(
+        options.path.replace('/api/messages/', '').trim()
+      )
+      if (!MESSAGE_ID_REGEX.test(rawId)) {
+        return { status: 400, body: { error: 'Invalid message ID format.' } }
+      }
+      const deleted = await deleteSavedMessage(rawId, options.databaseUrl)
+      if (!deleted) {
+        return { status: 404, body: { error: 'Message not found.' } }
+      }
+      return { status: 200, body: { ok: true, id: rawId } }
+    }
+
+    return { status: 405, body: { error: 'Method not allowed.' } }
+  } catch (error) {
+    if (error instanceof MessageStoreError) {
+      return {
+        status: 503,
+        body: {
+          error: 'Could not reach the message database. Please try again shortly.',
+        },
+      }
+    }
+    return {
+      status: 500,
+      body: { error: 'Unexpected error reading inbox messages.' },
+    }
+  }
 }

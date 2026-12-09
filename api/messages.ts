@@ -10,6 +10,7 @@ export default async function handler(
     res,
     {
       ADMIN_SECRET: process.env.ADMIN_SECRET,
+      DATABASE_URL: process.env.DATABASE_URL,
       ALLOWED_ORIGINS: process.env.ALLOWED_ORIGINS,
     },
     process.env.NODE_ENV !== 'production'

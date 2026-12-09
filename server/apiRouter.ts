@@ -31,6 +31,7 @@ export interface RuntimeEnv {
   WEB3FORMS_ACCESS_KEY?: string
   CONTACT_TO_EMAIL?: string
   ADMIN_SECRET?: string
+  DATABASE_URL?: string
   ALLOWED_ORIGINS?: string
   TRUST_PROXY?: string
 }
@@ -151,6 +152,7 @@ export async function routeApiRequest(
       web3FormsKey: env.WEB3FORMS_ACCESS_KEY,
       toEmail: env.CONTACT_TO_EMAIL || 'kapilsigdel121@gmail.com',
       adminSecret: env.ADMIN_SECRET,
+      databaseUrl: env.DATABASE_URL,
     }
     const result = await handleContactRequest(body, config)
     sendJson(res, result.status, result.body)
@@ -180,6 +182,7 @@ export async function routeApiRequest(
       path: reqPath,
       providedSecret,
       configuredSecret: env.ADMIN_SECRET,
+      databaseUrl: env.DATABASE_URL,
     })
 
     if (result.status === 401) {

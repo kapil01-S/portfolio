@@ -8,6 +8,7 @@ import {
   getAllowedOrigins,
   sendJson,
 } from './httpSecurity.ts'
+import { closeMessageStores } from './messageStore.ts'
 
 async function loadDotEnv(): Promise<void> {
   const envPath = resolve(process.cwd(), '.env')
@@ -69,6 +70,7 @@ async function main() {
     WEB3FORMS_ACCESS_KEY: process.env.WEB3FORMS_ACCESS_KEY,
     CONTACT_TO_EMAIL: process.env.CONTACT_TO_EMAIL || 'kapilsigdel121@gmail.com',
     ADMIN_SECRET: process.env.ADMIN_SECRET,
+    DATABASE_URL: process.env.DATABASE_URL,
     ALLOWED_ORIGINS: process.env.ALLOWED_ORIGINS,
     TRUST_PROXY: process.env.TRUST_PROXY,
   }
@@ -137,9 +139,14 @@ async function main() {
     console.log(`Portfolio backend running at http://${host}:${port}`)
   })
 
+  let shuttingDown = false
   const shutdown = () => {
+    if (shuttingDown) return
+    shuttingDown = true
     server.close(() => {
-      process.exit(0)
+      void closeMessageStores().finally(() => {
+        process.exit(0)
+      })
     })
   }
 

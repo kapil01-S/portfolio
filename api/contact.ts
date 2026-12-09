@@ -15,6 +15,7 @@ export default async function handler(
       WEB3FORMS_ACCESS_KEY: process.env.WEB3FORMS_ACCESS_KEY,
       CONTACT_TO_EMAIL: process.env.CONTACT_TO_EMAIL,
       ADMIN_SECRET: process.env.ADMIN_SECRET,
+      DATABASE_URL: process.env.DATABASE_URL,
       ALLOWED_ORIGINS: process.env.ALLOWED_ORIGINS,
     },
     process.env.NODE_ENV !== 'production'
