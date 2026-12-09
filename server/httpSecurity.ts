@@ -25,12 +25,14 @@ export class InvalidJsonError extends Error {
   }
 }
 
-export function getClientIp(req: IncomingMessage): string {
-  const forwarded = req.headers['x-forwarded-for']
-  const raw = Array.isArray(forwarded) ? forwarded[0] : forwarded
-  if (raw) {
-    const first = raw.split(',')[0]?.trim()
-    if (first) return first
+export function getClientIp(req: IncomingMessage, trustProxy = false): string {
+  if (trustProxy) {
+    const forwarded = req.headers['x-forwarded-for']
+    const raw = Array.isArray(forwarded) ? forwarded[0] : forwarded
+    if (raw) {
+      const first = raw.split(',')[0]?.trim()
+      if (first) return first
+    }
   }
   return req.socket?.remoteAddress || 'unknown'
 }
@@ -146,7 +148,7 @@ export function getAllowedOrigins(envAllowedOrigins?: string): Set<string> {
   const origins = new Set<string>(DEFAULT_ALLOWED_ORIGINS)
   if (envAllowedOrigins) {
     for (const origin of envAllowedOrigins.split(',')) {
-      const trimmed = origin.trim()
+      const trimmed = origin.trim().replace(/\/+$/, '')
       if (trimmed) origins.add(trimmed)
     }
   }
@@ -192,6 +194,7 @@ export function applySecurityHeaders(
       'Access-Control-Allow-Headers',
       'Content-Type, x-admin-secret'
     )
+    res.setHeader('Access-Control-Max-Age', '86400')
   }
 
   res.setHeader('X-Content-Type-Options', 'nosniff')

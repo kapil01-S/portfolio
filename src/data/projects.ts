@@ -82,7 +82,7 @@ export const PROJECTS: ProjectItem[] = [
         'Designed, architected, and implemented end-to-end as an individual project.',
       architecture: [
         'Shared Node.js API router supporting Vite dev/preview middleware, standalone Node server, and serverless handlers.',
-        'Server-side secret isolation for GEMINI_API_KEY, ADMIN_SECRET, and Resend/Web3Forms credentials.',
+        'Server-side secret isolation for AI, email forwarding, and inbox credentials.',
         'Passphrase-protected Owner Inbox using timing-safe comparison, per-IP rate limiting, brute-force lockout, and queued JSON persistence.',
       ],
       contributions: [

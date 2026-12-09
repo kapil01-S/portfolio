@@ -2,6 +2,7 @@ import { Check, Copy } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import ScrollReveal from '../components/ScrollReveal'
 import { PROFILE } from '../data/social'
+import { apiUrl } from '../utils/api'
 
 const TOPICS = [
   'Project Collaboration',
@@ -60,7 +61,7 @@ const Contact = () => {
     setStatusMessage(null)
 
     try {
-      const response = await fetch('/api/contact', {
+      const response = await fetch(apiUrl('/api/contact'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ name, email, topic, message, website }),

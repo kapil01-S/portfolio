@@ -12,6 +12,7 @@ import {
   buildPreviewReply,
 } from '../data/assistantContext'
 import type { AssistantMessage } from '../types'
+import { apiUrl } from '../utils/api'
 
 export interface GeminiAssistantHandle {
   ask: (prompt: string) => void
@@ -91,7 +92,7 @@ const GeminiAssistant = forwardRef<GeminiAssistantHandle, GeminiAssistantProps>(
       setMessages((prev) => [...prev, userMsg])
 
       try {
-        const response = await fetch('/api/assistant', {
+        const response = await fetch(apiUrl('/api/assistant'), {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
@@ -170,7 +171,7 @@ const GeminiAssistant = forwardRef<GeminiAssistantHandle, GeminiAssistantProps>(
               <span className="assistant-mode-pill">
                 {mode === 'gemini'
                   ? 'Powered by Gemini 4 Hydrogen'
-                  : 'Portfolio Assistant • Set GEMINI_API_KEY for live Gemini'}
+                  : 'Portfolio Assistant · Preview Mode'}
               </span>
             </div>
           </div>

@@ -32,6 +32,7 @@ export interface RuntimeEnv {
   CONTACT_TO_EMAIL?: string
   ADMIN_SECRET?: string
   ALLOWED_ORIGINS?: string
+  TRUST_PROXY?: string
 }
 
 async function parseRequestBody<T>(
@@ -88,7 +89,8 @@ export async function routeApiRequest(
     return true
   }
 
-  const ip = getClientIp(req)
+  const trustProxy = env.TRUST_PROXY === 'true' || env.TRUST_PROXY === '1'
+  const ip = getClientIp(req, trustProxy)
 
   if (reqPath === '/api/health' && req.method === 'GET') {
     sendJson(res, 200, { ok: true, status: 'healthy' })

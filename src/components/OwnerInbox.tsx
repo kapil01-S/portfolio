@@ -9,6 +9,7 @@ import {
   X,
 } from 'lucide-react'
 import { useCallback, useRef, useState } from 'react'
+import { apiUrl } from '../utils/api'
 import { useModalFocusTrap } from '../utils/useModalFocusTrap'
 
 interface InboxMessage {
@@ -43,7 +44,7 @@ const OwnerInbox = ({ isOpen, onClose }: OwnerInboxProps) => {
     setLoading(true)
     setError(null)
     try {
-      const response = await fetch('/api/messages', {
+      const response = await fetch(apiUrl('/api/messages'), {
         headers: { 'x-admin-secret': secret },
       })
       const raw = await response.text()
@@ -63,7 +64,7 @@ const OwnerInbox = ({ isOpen, onClose }: OwnerInboxProps) => {
       setError(
         err instanceof Error
           ? err.message
-          : 'Could not unlock inbox. Check ADMIN_SECRET in .env.'
+          : 'Could not unlock inbox. Check your owner passphrase.'
       )
     } finally {
       setLoading(false)
@@ -72,16 +73,32 @@ const OwnerInbox = ({ isOpen, onClose }: OwnerInboxProps) => {
 
   const handleDelete = async (id: string) => {
     if (!unlockedSecret) return
+    setError(null)
     try {
-      const response = await fetch(`/api/messages/${encodeURIComponent(id)}`, {
-        method: 'DELETE',
-        headers: { 'x-admin-secret': unlockedSecret },
-      })
-      if (response.ok) {
-        setMessages((prev) => prev.filter((msg) => msg.id !== id))
+      const response = await fetch(
+        apiUrl(`/api/messages/${encodeURIComponent(id)}`),
+        {
+          method: 'DELETE',
+          headers: { 'x-admin-secret': unlockedSecret },
+        }
+      )
+      if (!response.ok) {
+        const raw = await response.text()
+        let message = `Could not delete message (HTTP ${response.status}).`
+        if (raw) {
+          try {
+            const parsed = JSON.parse(raw) as { error?: string }
+            if (parsed.error) message = parsed.error
+          } catch {
+            // Keep default HTTP status message.
+          }
+        }
+        setError(message)
+        return
       }
+      setMessages((prev) => prev.filter((msg) => msg.id !== id))
     } catch {
-      // Ignore network errors during delete; user can refresh.
+      setError('Could not delete message due to a network error.')
     }
   }
 
@@ -130,7 +147,7 @@ const OwnerInbox = ({ isOpen, onClose }: OwnerInboxProps) => {
               <p>
                 {unlockedSecret
                   ? `${messages.length} saved message${messages.length === 1 ? '' : 's'} — private to Kapil`
-                  : 'Private message portal protected by ADMIN_SECRET'}
+                  : 'Private message portal protected by owner passphrase'}
               </p>
             </div>
           </div>
@@ -180,8 +197,7 @@ const OwnerInbox = ({ isOpen, onClose }: OwnerInboxProps) => {
           >
             <label htmlFor="owner-passphrase">Owner Passphrase</label>
             <p className="inbox-hint">
-              Enter the <code>ADMIN_SECRET</code> value set in your{' '}
-              <code>.env</code> file to read visitor inquiries.
+              Enter your owner passphrase to read visitor inquiries.
             </p>
             <div className="inbox-login-row">
               <input
@@ -189,7 +205,7 @@ const OwnerInbox = ({ isOpen, onClose }: OwnerInboxProps) => {
                 type="password"
                 value={passphrase}
                 onChange={(e) => setPassphrase(e.target.value)}
-                placeholder="Enter ADMIN_SECRET..."
+                placeholder="Enter owner passphrase..."
                 required
                 autoFocus
               />
@@ -201,6 +217,7 @@ const OwnerInbox = ({ isOpen, onClose }: OwnerInboxProps) => {
           </form>
         ) : (
           <div className="inbox-body">
+            {error && <p className="inbox-error">{error}</p>}
             {messages.length === 0 ? (
               <div className="inbox-empty">
                 <Mail size={28} />

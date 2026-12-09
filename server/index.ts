@@ -70,6 +70,7 @@ async function main() {
     CONTACT_TO_EMAIL: process.env.CONTACT_TO_EMAIL || 'kapilsigdel121@gmail.com',
     ADMIN_SECRET: process.env.ADMIN_SECRET,
     ALLOWED_ORIGINS: process.env.ALLOWED_ORIGINS,
+    TRUST_PROXY: process.env.TRUST_PROXY,
   }
 
   if (env.ADMIN_SECRET && env.ADMIN_SECRET.trim().length < 12) {
@@ -121,6 +122,11 @@ async function main() {
           createReadStream(fallback).pipe(res)
           return
         }
+      }
+
+      if (url.pathname === '/' && !existsSync(distDir)) {
+        sendJson(res, 200, { ok: true, service: 'kapil-portfolio-api' })
+        return
       }
 
       sendJson(res, 404, { error: 'Not found' })
