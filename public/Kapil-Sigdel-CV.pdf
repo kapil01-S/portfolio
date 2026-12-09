@@ -1,0 +1,88 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+6 0 obj
+<< /Length 5455 >>
+stream
+BT /F2 22 Tf 0.08 0.14 0.22 rg 1 0 0 1 52 750 Tm (KAPIL SIGDEL) Tj ET
+BT /F2 10 Tf 0.07 0.45 0.54 rg 1 0 0 1 52 733 Tm (COMPUTER ENGINEERING STUDENT  |  FULL-STACK WEB DEVELOPER) Tj ET
+BT /F1 9 Tf 0.3 0.34 0.4 rg 1 0 0 1 52 718 Tm (Pokhara, Nepal  |  kapilsigdel121@gmail.com  |  +977 9869554527  |  kapilsigdel.com.np) Tj ET
+BT /F1 9 Tf 0.3 0.34 0.4 rg 1 0 0 1 52 706 Tm (GitHub: github.com/kapil01-S  |  LinkedIn: linkedin.com/in/kapil-sigdel-4b265b282/) Tj ET
+q 0.07 0.45 0.54 RG 1.2 w 52 697 m 560 697 l S Q
+BT /F2 9.5 Tf 0.07 0.45 0.54 rg 1 0 0 1 52 680 Tm (PROFESSIONAL SUMMARY) Tj ET
+q 0.78 0.83 0.86 RG 0.7 w 52 675 m 560 675 l S Q
+BT /F1 9.8 Tf 0.18 0.2 0.24 rg 1 0 0 1 52 661 Tm (Computer Engineering student at Pokhara Engineering College with hands-on academic and) Tj ET
+BT /F1 9.8 Tf 0.18 0.2 0.24 rg 1 0 0 1 52 647.5 Tm (personal project experience in full-stack web application development. Experienced with) Tj ET
+BT /F1 9.8 Tf 0.18 0.2 0.24 rg 1 0 0 1 52 634 Tm (React, TypeScript, Django, and Django REST Framework, focused on building practical,) Tj ET
+BT /F1 9.8 Tf 0.18 0.2 0.24 rg 1 0 0 1 52 620.5 Tm (secure, user-focused software. Seeking an internship, remote engineering role, or) Tj ET
+BT /F1 9.8 Tf 0.18 0.2 0.24 rg 1 0 0 1 52 607 Tm (freelance opportunity to contribute and grow.) Tj ET
+BT /F2 9.5 Tf 0.07 0.45 0.54 rg 1 0 0 1 52 576.5 Tm (TECHNICAL SKILLS) Tj ET
+q 0.78 0.83 0.86 RG 0.7 w 52 571.5 m 560 571.5 l S Q
+BT /F2 9.8 Tf 0.1 0.14 0.2 rg 1 0 0 1 52 557.5 Tm (Frontend) Tj ET
+BT /F1 9.8 Tf 0.2 0.22 0.28 rg 1 0 0 1 158 557.5 Tm (React, TypeScript, JavaScript, HTML5, CSS3, Tailwind CSS, Vite) Tj ET
+BT /F2 9.8 Tf 0.1 0.14 0.2 rg 1 0 0 1 52 543 Tm (Backend & APIs) Tj ET
+BT /F1 9.8 Tf 0.2 0.22 0.28 rg 1 0 0 1 158 543 Tm (Python, Django, Django REST Framework, Node.js, REST APIs) Tj ET
+BT /F2 9.8 Tf 0.1 0.14 0.2 rg 1 0 0 1 52 528.5 Tm (Tools & Workflow) Tj ET
+BT /F1 9.8 Tf 0.2 0.22 0.28 rg 1 0 0 1 158 528.5 Tm (Git, GitHub, VS Code, npm) Tj ET
+BT /F2 9.8 Tf 0.1 0.14 0.2 rg 1 0 0 1 52 514 Tm (Additional) Tj ET
+BT /F1 9.8 Tf 0.2 0.22 0.28 rg 1 0 0 1 158 514 Tm (SQLite, SQL, Cloudinary, Framer Motion, Lucide React, Gemini API integration) Tj ET
+BT /F2 9.5 Tf 0.07 0.45 0.54 rg 1 0 0 1 52 482.5 Tm (PROJECTS) Tj ET
+q 0.78 0.83 0.86 RG 0.7 w 52 477.5 m 560 477.5 l S Q
+BT /F2 10.3 Tf 0.08 0.14 0.22 rg 1 0 0 1 52 463.5 Tm (SkillFuel - Skill-Sharing & E-Learning Platform) Tj ET
+BT /F2 9 Tf 0.07 0.45 0.54 rg 1 0 0 1 438 463.5 Tm (Academic Group Project) Tj ET
+BT /F1 8.6 Tf 0.35 0.38 0.44 rg 1 0 0 1 52 450.5 Tm (React, TypeScript, Django, Django REST Framework, Tailwind CSS, Cloudinary  |  github.com/sadin07/SkillFuel) Tj ET
+BT /F1 9.6 Tf 0.18 0.2 0.24 rg 1 0 0 1 58 437 Tm (- Collaborated on a platform designed to help learners discover courses, follow video) Tj ET
+BT /F1 9.6 Tf 0.18 0.2 0.24 rg 1 0 0 1 68 424 Tm (lessons, and connect through shared skills and interests.) Tj ET
+BT /F1 9.6 Tf 0.18 0.2 0.24 rg 1 0 0 1 58 411 Tm (- Worked across both the React + TypeScript frontend and the Django REST Framework) Tj ET
+BT /F1 9.6 Tf 0.18 0.2 0.24 rg 1 0 0 1 68 398 Tm (backend.) Tj ET
+BT /F1 9.6 Tf 0.18 0.2 0.24 rg 1 0 0 1 58 385 Tm (- Implemented scope covering learner/teacher profiles, course and lesson experiences,) Tj ET
+BT /F1 9.6 Tf 0.18 0.2 0.24 rg 1 0 0 1 68 372 Tm (community features, and free or subscription-based access.) Tj ET
+BT /F2 10.3 Tf 0.08 0.14 0.22 rg 1 0 0 1 52 353 Tm (Personal Portfolio & Private Owner Inbox) Tj ET
+BT /F2 9 Tf 0.07 0.45 0.54 rg 1 0 0 1 452 353 Tm (Individual Project) Tj ET
+BT /F1 8.6 Tf 0.35 0.38 0.44 rg 1 0 0 1 52 340 Tm (React 19, TypeScript, Node.js, Vite, Gemini API  |  kapilsigdel.com.np  |  github.com/kapil01-S) Tj ET
+BT /F1 9.6 Tf 0.18 0.2 0.24 rg 1 0 0 1 58 326.5 Tm (- Built a responsive portfolio with a unified Node.js API router supporting Vite) Tj ET
+BT /F1 9.6 Tf 0.18 0.2 0.24 rg 1 0 0 1 68 313.5 Tm (dev/preview, standalone Node servers, and serverless endpoints.) Tj ET
+BT /F1 9.6 Tf 0.18 0.2 0.24 rg 1 0 0 1 58 300.5 Tm (- Engineered a passphrase-protected Owner Inbox with timing-safe verification, rate) Tj ET
+BT /F1 9.6 Tf 0.18 0.2 0.24 rg 1 0 0 1 68 287.5 Tm (limiting, brute-force lockout, and email forwarding.) Tj ET
+BT /F1 9.6 Tf 0.18 0.2 0.24 rg 1 0 0 1 58 274.5 Tm (- Integrated server-side Gemini API Q&A with prompt bounds and graceful offline) Tj ET
+BT /F1 9.6 Tf 0.18 0.2 0.24 rg 1 0 0 1 68 261.5 Tm (fallback.) Tj ET
+BT /F2 9.5 Tf 0.07 0.45 0.54 rg 1 0 0 1 52 231.5 Tm (EDUCATION) Tj ET
+q 0.78 0.83 0.86 RG 0.7 w 52 226.5 m 560 226.5 l S Q
+BT /F2 10.3 Tf 0.08 0.14 0.22 rg 1 0 0 1 52 212.5 Tm (Bachelor of Engineering in Computer Engineering) Tj ET
+BT /F1 9.2 Tf 0.35 0.38 0.44 rg 1 0 0 1 420 212.5 Tm (Pokhara Engineering College) Tj ET
+BT /F1 9.3 Tf 0.22 0.25 0.3 rg 1 0 0 1 52 199.5 Tm (2021 Batch  |  Pokhara, Nepal) Tj ET
+BT /F2 9.5 Tf 0.07 0.45 0.54 rg 1 0 0 1 52 182.5 Tm (ADDITIONAL INFORMATION) Tj ET
+q 0.78 0.83 0.86 RG 0.7 w 52 177.5 m 560 177.5 l S Q
+BT /F1 9.6 Tf 0.18 0.2 0.24 rg 1 0 0 1 58 163.5 Tm (- Location: Pokhara, Nepal \(UTC+5:45, available for remote collaboration\).) Tj ET
+BT /F1 9.6 Tf 0.18 0.2 0.24 rg 1 0 0 1 58 150.5 Tm (- Career interests: Full-stack web development, backend engineering, API security, and) Tj ET
+BT /F1 9.6 Tf 0.18 0.2 0.24 rg 1 0 0 1 68 137.5 Tm (practical software solutions.) Tj ET
+BT /F1 8.2 Tf 0.48 0.52 0.58 rg 1 0 0 1 232 34 Tm (KAPIL SIGDEL  |  CURRICULUM VITAE) Tj ET
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000000321 00000 n 
+0000000396 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+5903
+%%EOF
