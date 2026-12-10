@@ -48,9 +48,9 @@ export const PROJECTS: ProjectItem[] = [
     ],
     status: 'Academic Group Project · Prototype Repository',
     teamLabel: 'GROUP CONTRIBUTION',
-    repoUrl: 'https://github.com/sadin07/SkillFuel',
+    repoUrl:  'https://github.com/kapil01-S/SkillFuel',
     repoLabel: 'GitHub Repository',
-    addressLabel: 'github.com/sadin07/SkillFuel',
+    addressLabel: 'github.com/kapil01-S/SkillFuel',
     previewEyebrow: 'MODULE ARCHITECTURE',
     previewHeadline: 'Peer learning, structured for learners and instructors.',
     previewModules: [
