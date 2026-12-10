@@ -6,9 +6,12 @@ interface ScrollRevealProps {
   delay?: number
 }
 
-function prefersReducedMotion(): boolean {
+function shouldRevealImmediately(): boolean {
   if (typeof window === 'undefined') return false
-  return window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  return (
+    typeof IntersectionObserver === 'undefined' ||
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  )
 }
 
 function ScrollReveal({
@@ -17,7 +20,7 @@ function ScrollReveal({
   delay = 0,
 }: ScrollRevealProps) {
   const elementRef = useRef<HTMLDivElement>(null)
-  const [isVisible, setIsVisible] = useState(prefersReducedMotion)
+  const [isVisible, setIsVisible] = useState(shouldRevealImmediately)
 
   useEffect(() => {
     if (isVisible) return
@@ -32,7 +35,7 @@ function ScrollReveal({
           observer.unobserve(element)
         }
       },
-      { threshold: 0.05, rootMargin: '0px 0px -32px 0px' }
+      { threshold: 0.01, rootMargin: '0px' }
     )
 
     observer.observe(element)

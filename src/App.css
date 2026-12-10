@@ -271,6 +271,11 @@ textarea:focus-visible {
 
   .mobile-menu-button {
     display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0;
   }
 
   .mobile-nav {
@@ -1952,7 +1957,7 @@ textarea:focus-visible {
 
 .footer-section {
   position: relative;
-  padding: 75px 0 28px;
+  padding: 75px 0 92px;
   border-top: 1px solid rgba(167, 139, 250, 0.15);
 }
 
@@ -2181,6 +2186,7 @@ textarea:focus-visible {
   padding: 16px 18px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   background: rgba(255, 255, 255, 0.02);
+  flex-shrink: 0;
 }
 
 .assistant-title-group {
@@ -2236,7 +2242,8 @@ textarea:focus-visible {
 }
 
 .assistant-messages {
-  flex: 1;
+  flex: 1 1 auto;
+  min-height: 0;
   overflow-y: auto;
   padding: 16px;
   display: flex;
@@ -2310,6 +2317,7 @@ textarea:focus-visible {
   gap: 6px;
   padding: 8px 14px;
   border-top: 1px solid rgba(255, 255, 255, 0.06);
+  flex-shrink: 0;
 }
 
 .starter-chip {
@@ -2333,10 +2341,12 @@ textarea:focus-visible {
   padding: 12px 14px;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
   background: rgba(0, 0, 0, 0.25);
+  flex-shrink: 0;
 }
 
 .assistant-input-row input {
   flex: 1;
+  min-width: 0;
   padding: 10px 13px;
   border-radius: 10px;
   border: 1px solid rgba(255, 255, 255, 0.12);
@@ -2369,18 +2379,42 @@ textarea:focus-visible {
 }
 
 @media (max-width: 520px) {
+  .footer-section {
+    padding-bottom: 76px;
+  }
+
   .assistant-fab {
     right: 14px;
     bottom: 14px;
-    padding: 11px 15px;
+    min-height: 44px;
+    padding: 12px 15px;
     font-size: 12px;
   }
 
   .assistant-drawer {
     right: 12px;
-    bottom: 12px;
+    bottom: var(--assistant-vv-bottom, 12px);
     width: calc(100vw - 24px);
-    height: min(540px, calc(100dvh - 24px));
+    height: min(540px, calc(var(--assistant-vv-height, 100dvh) - 24px));
+    max-height: calc(var(--assistant-vv-height, 100dvh) - 24px);
+  }
+
+  .assistant-starters {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .assistant-starters::-webkit-scrollbar {
+    display: none;
+  }
+
+  .starter-chip {
+    flex-shrink: 0;
+    white-space: nowrap;
   }
 }
 
@@ -2767,6 +2801,121 @@ textarea:focus-visible {
   .case-modal-body,
   .case-modal-footer {
     padding-inline: 16px;
+  }
+
+  .inbox-header {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .inbox-title-group {
+    flex: 1 1 200px;
+    min-width: 0;
+  }
+
+  .inbox-lock-badge {
+    flex-shrink: 0;
+  }
+
+  .inbox-title-text {
+    min-width: 0;
+  }
+
+  .inbox-header-actions {
+    flex-wrap: wrap;
+    margin-left: auto;
+    max-width: 100%;
+  }
+
+  .inbox-header-actions .assistant-close-btn {
+    flex-shrink: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .input-group input,
+  .input-group textarea,
+  .assistant-input-row input,
+  .inbox-login-row input {
+    font-size: 16px;
+  }
+
+  .assistant-close-btn {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+  }
+
+  .copy-chip-btn {
+    min-height: 44px;
+    padding: 10px 14px;
+  }
+
+  .project-filter-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 10px 12px;
+  }
+
+  .project-details-toggle,
+  .project-ai-btn {
+    min-height: 44px;
+    padding: 11px 15px;
+  }
+
+  .footer-owner-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 10px 14px;
+  }
+
+  .topic-chip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 10px 14px;
+  }
+
+  .project-live-link {
+    min-height: 44px;
+    padding: 11px 14px;
+  }
+
+  .project-github-btn {
+    min-height: 44px;
+    padding: 11px 17px;
+  }
+
+  .social-links a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 11px 18px;
+  }
+
+  .footer-navigation,
+  .footer-connect {
+    gap: 2px;
+  }
+
+  .footer-navigation h4,
+  .footer-connect h4 {
+    margin-bottom: 2px;
+  }
+
+  .footer-navigation a,
+  .footer-connect a {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    min-height: 44px;
+    padding: 10px 0;
   }
 }
 

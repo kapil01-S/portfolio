@@ -42,6 +42,7 @@ const GeminiAssistant = forwardRef<GeminiAssistantHandle, GeminiAssistantProps>(
     const isLoadingRef = useRef(false)
     const messagesEndRef = useRef<HTMLDivElement>(null)
     const inputRef = useRef<HTMLInputElement>(null)
+    const drawerRef = useRef<HTMLElement>(null)
     const previousFocusRef = useRef<HTMLElement | null>(null)
 
     useEffect(() => {
@@ -71,6 +72,40 @@ const GeminiAssistant = forwardRef<GeminiAssistantHandle, GeminiAssistantProps>(
         window.removeEventListener('keydown', handleKeyDown)
       }
     }, [isOpen, onClose])
+
+    useEffect(() => {
+      if (!isOpen) return
+      const drawer = drawerRef.current
+      const vv = window.visualViewport
+      if (!drawer || !vv) return
+
+      const updateViewportBounds = () => {
+        const isSmallScreen = window.matchMedia('(max-width: 520px)').matches
+        if (!isSmallScreen || vv.height >= window.innerHeight - 2) {
+          drawer.style.removeProperty('--assistant-vv-height')
+          drawer.style.removeProperty('--assistant-vv-bottom')
+          return
+        }
+
+        const keyboardOffset = Math.max(
+          0,
+          Math.round(window.innerHeight - (vv.height + vv.offsetTop))
+        )
+        drawer.style.setProperty('--assistant-vv-height', `${Math.round(vv.height)}px`)
+        drawer.style.setProperty('--assistant-vv-bottom', `${keyboardOffset + 12}px`)
+      }
+
+      updateViewportBounds()
+      vv.addEventListener('resize', updateViewportBounds)
+      vv.addEventListener('scroll', updateViewportBounds)
+
+      return () => {
+        vv.removeEventListener('resize', updateViewportBounds)
+        vv.removeEventListener('scroll', updateViewportBounds)
+        drawer.style.removeProperty('--assistant-vv-height')
+        drawer.style.removeProperty('--assistant-vv-bottom')
+      }
+    }, [isOpen])
 
     useEffect(() => {
       messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' })
@@ -157,6 +192,7 @@ const GeminiAssistant = forwardRef<GeminiAssistantHandle, GeminiAssistantProps>(
 
     return (
       <aside
+        ref={drawerRef}
         className="assistant-drawer"
         role="dialog"
         aria-label="Ask Kapil AI Assistant"
@@ -207,7 +243,11 @@ const GeminiAssistant = forwardRef<GeminiAssistantHandle, GeminiAssistantProps>(
           <div ref={messagesEndRef} />
         </div>
 
-        <div className="assistant-starters">
+        <div
+          className="assistant-starters"
+          role="region"
+          aria-label="Suggested questions"
+        >
           {ASSISTANT_STARTER_PROMPTS.map((prompt) => (
             <button
               key={prompt}

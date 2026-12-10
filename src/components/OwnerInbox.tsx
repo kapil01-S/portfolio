@@ -139,10 +139,10 @@ const OwnerInbox = ({ isOpen, onClose }: OwnerInboxProps) => {
       <div ref={panelRef} className="inbox-panel">
         <div className="inbox-header">
           <div className="inbox-title-group">
-            <span className="inbox-lock-badge">
+            <span className="inbox-lock-badge" aria-hidden="true">
               {unlockedSecret ? <Unlock size={16} /> : <Lock size={16} />}
             </span>
-            <div>
+            <div className="inbox-title-text">
               <h2>Owner Inbox</h2>
               <p>
                 {unlockedSecret
