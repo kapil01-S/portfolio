@@ -4,12 +4,6 @@ export interface NavLink {
   id: string
 }
 
-export interface SocialLink {
-  label: string
-  href: string
-  external?: boolean
-}
-
 export interface SkillCategory {
   id: string
   title: string
@@ -41,18 +35,11 @@ export interface ProjectItem {
   caseStudy: ProjectCaseStudy
   tech: string[]
   status: string
-  teamLabel: string
   repoUrl: string
   repoLabel: string
   liveUrl?: string
   liveLabel?: string
-  screenshot?: string
-  screenshotAlt?: string
   addressLabel: string
-  previewEyebrow: string
-  previewHeadline: string
-  previewModules: string[]
-  featured?: boolean
 }
 
 export interface JourneyMilestone {

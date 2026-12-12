@@ -1,33 +1,28 @@
-import { Download, Sparkles } from 'lucide-react'
+import { Download } from 'lucide-react'
 
-interface HeroProps {
-  onOpenAssistant: (initialPrompt?: string) => void
-}
-
-const Hero = ({ onOpenAssistant }: HeroProps) => {
+const Hero = () => {
   return (
     <section id="home" className="hero" aria-labelledby="hero-heading">
       <div className="hero-left">
         <div className="availability">
           <span className="status-dot" aria-hidden="true"></span>
-          AVAILABLE FOR OPPORTUNITIES
+          OPEN TO INTERNSHIPS &amp; REMOTE ROLES
         </div>
 
-        <p className="intro-text">HELLO, I&apos;M KAPIL SIGDEL</p>
+        <p className="intro-text">KAPIL SIGDEL · POKHARA, NEPAL</p>
 
         <h1 id="hero-heading">
-          Building digital
+          Full-stack web
           <br />
-          experiences<span className="purple-dot">.</span>
+          development<span className="purple-dot">.</span>
           <br />
-          <span className="outline-text">Creating impact.</span>
+          <span className="outline-text">React &amp; Django.</span>
         </h1>
 
         <p className="hero-description">
           Computer Engineering student at Pokhara Engineering College building
-          responsive React &amp; TypeScript interfaces and Python / Django REST
-          Framework backends—open to internships, remote roles, and freelance
-          projects.
+          React and TypeScript interfaces backed by Django REST Framework and
+          Node.js.
         </p>
 
         <div className="hero-buttons">
@@ -47,19 +42,6 @@ const Hero = ({ onOpenAssistant }: HeroProps) => {
           <a href="#contact" className="secondary-button">
             Get In Touch
           </a>
-
-          <button
-            type="button"
-            className="assistant-trigger-btn"
-            onClick={() =>
-              onOpenAssistant(
-                'Summarize Kapil Sigdel’s skills and featured projects.'
-              )
-            }
-          >
-            <Sparkles size={14} aria-hidden="true" />
-            <span>Ask AI</span>
-          </button>
         </div>
       </div>
     </section>

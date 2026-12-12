@@ -13,33 +13,28 @@ const About = () => {
       >
         <div className="about-container">
           <div className="about-left">
-            <p className="section-label">01 / ABOUT ME</p>
+            <p className="section-label">01 / ABOUT</p>
 
             <h2 id="about-heading">
-              More than just
+              Background &amp;
               <br />
-              <span>writing code.</span>
+              <span>approach.</span>
             </h2>
 
             <p className="about-description">
-              I&apos;m {PROFILE.name}, a Computer Engineering student (2021
-              batch) at Pokhara Engineering College in Pokhara, Nepal. My degree
-              gave me a solid base in programming, databases, and software
-              systems, and web development is where I enjoy putting that
-              foundation to work.
+              I&apos;m studying Computer Engineering at Pokhara Engineering
+              College (2021 batch), focusing on how frontend interfaces, REST
+              APIs, and relational databases fit together in real web
+              applications.
             </p>
 
             <p className="about-description">
-              Working with a student team on SkillFuel meant moving across React
-              and TypeScript on the frontend and Django REST Framework on the
-              backend, coordinating Git branches, and building real product
-              features together.
+              Across team builds like SkillFuel and personal projects like this
+              portfolio, I work with React and TypeScript on the client and
+              Django REST Framework or Node.js on the server.
             </p>
 
             <div className="about-cta-row">
-              <a href="#contact" className="primary-button">
-                Let&apos;s Connect ↗
-              </a>
               <a
                 href="/Kapil-Sigdel-CV.pdf"
                 download="Kapil-Sigdel-CV.pdf"
@@ -76,9 +71,7 @@ const About = () => {
 
               <div className="profile-info">
                 <span>Location</span>
-                <strong>
-                  {PROFILE.location} <span aria-hidden="true">🇳🇵</span>
-                </strong>
+                <strong>{PROFILE.location}</strong>
               </div>
               <div className="profile-info">
                 <span>Focus</span>
@@ -95,10 +88,10 @@ const About = () => {
                 <span>INTERESTS</span>
 
                 <div className="interest-tags">
-                  <small>Development</small>
-                  <small>Technology</small>
+                  <small>Full-Stack Web</small>
+                  <small>REST APIs</small>
+                  <small>Databases</small>
                   <small>AI Integration</small>
-                  <small>Problem Solving</small>
                 </div>
               </div>
             </div>

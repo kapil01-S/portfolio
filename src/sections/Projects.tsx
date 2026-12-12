@@ -37,16 +37,13 @@ const Projects = ({ onAskAboutProject }: ProjectsProps) => {
         <div className="projects-container">
           <div className="projects-header-row">
             <div className="projects-heading">
-              <p className="section-label">03 / SELECTED WORK</p>
+              <p className="section-label">03 / PROJECTS</p>
 
               <h2 id="projects-heading">
-                Things I&apos;ve <span>built.</span>
+                Selected <span>Projects.</span>
               </h2>
 
-              <p>
-                A collection of projects, experiments and ideas
-                brought to life through code.
-              </p>
+              <p>Academic team builds and individual engineering work.</p>
             </div>
 
             <div
@@ -99,46 +96,32 @@ const Projects = ({ onAskAboutProject }: ProjectsProps) => {
                         </div>
                       </div>
 
-                      {project.screenshot ? (
-                        <div className="project-screenshot-frame">
-                          <img
-                            src={project.screenshot}
-                            alt={
-                              project.screenshotAlt ||
-                              `${project.title} application preview`
-                            }
-                            loading="lazy"
-                            decoding="async"
-                          />
+                      <div className="skillfuel-screen">
+                        <div className="screen-top">
+                          <span>{project.title.toUpperCase()}</span>
+                          <span>{project.number}</span>
                         </div>
-                      ) : (
-                        <div className="skillfuel-screen">
-                          <div className="screen-top">
-                            <span>{project.title.toUpperCase()}</span>
-                            <span>{project.subtitle}</span>
-                          </div>
 
-                          <div className="screen-main">
-                            <p>{project.ownershipType.toUpperCase()}</p>
+                        <div className="screen-main">
+                          <p>{project.subtitle}</p>
 
-                            <h3>
-                              {headlineWords[0]}
-                              <br />
-                              {headlineWords[1]}
-                              <br />
-                              <span>{headlineWords[2]}</span>
-                            </h3>
+                          <h3>
+                            {headlineWords[0]}
+                            <br />
+                            {headlineWords[1]}
+                            <br />
+                            <span>{headlineWords[2]}</span>
+                          </h3>
 
-                            <div className="screen-line"></div>
+                          <div className="screen-line"></div>
 
-                            <div className="screen-blocks" aria-hidden="true">
-                              <div></div>
-                              <div></div>
-                              <div></div>
-                            </div>
+                          <div className="screen-blocks" aria-hidden="true">
+                            <div></div>
+                            <div></div>
+                            <div></div>
                           </div>
                         </div>
-                      )}
+                      </div>
                     </div>
 
                     <span className="project-number" aria-hidden="true">
@@ -150,9 +133,7 @@ const Projects = ({ onAskAboutProject }: ProjectsProps) => {
 
                   <div className="project-content">
                     <div className="project-labels">
-                      <span className="featured-label">
-                        ✦ {project.badge}
-                      </span>
+                      <span className="featured-label">{project.badge}</span>
                       <span
                         className={`team-label ${
                           project.ownershipCategory === 'group'
@@ -173,7 +154,7 @@ const Projects = ({ onAskAboutProject }: ProjectsProps) => {
 
                     <dl className="project-meta-facts">
                       <div className="meta-fact-row">
-                        <dt>My Role</dt>
+                        <dt>Role</dt>
                         <dd>{project.roleSummary}</dd>
                       </div>
                       <div className="meta-fact-row">
@@ -253,8 +234,6 @@ const Projects = ({ onAskAboutProject }: ProjectsProps) => {
                         </a>
                       </div>
                     </div>
-
-                    <p className="project-team-text">{project.teamLabel}</p>
                   </div>
                 </article>
               )

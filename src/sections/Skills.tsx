@@ -29,16 +29,11 @@ const Skills = () => {
       >
         <div className="skills-container">
           <div className="skills-heading">
-            <p className="section-label">02 / MY EXPERTISE</p>
+            <p className="section-label">02 / SKILLS</p>
 
             <h2 id="skills-heading">
-              Skills &amp; <span>Technologies.</span>
+              Core <span>Technologies.</span>
             </h2>
-
-            <p className="hero-description">
-              Technologies and tools I use to build modern,
-              responsive and scalable web applications.
-            </p>
           </div>
 
           <div className="skills-grid">

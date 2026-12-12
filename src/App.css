@@ -426,8 +426,7 @@ textarea:focus-visible {
 }
 
 .primary-button,
-.secondary-button,
-.assistant-trigger-btn {
+.secondary-button {
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -454,20 +453,6 @@ textarea:focus-visible {
 
 .secondary-button:hover {
   border-color: #a78bfa;
-  transform: translateY(-2px);
-}
-
-.assistant-trigger-btn {
-  border: 1px solid rgba(34, 211, 238, 0.35);
-  background: rgba(34, 211, 238, 0.08);
-  color: #67e8f9;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.assistant-trigger-btn:hover {
-  background: rgba(34, 211, 238, 0.16);
-  border-color: #22d3ee;
   transform: translateY(-2px);
 }
 
@@ -1013,25 +998,6 @@ textarea:focus-visible {
   letter-spacing: 1px;
 }
 
-.project-screenshot-frame img {
-  display: block;
-  width: 100%;
-  height: auto;
-  object-fit: cover;
-}
-
-.case-modal-screenshot {
-  border-radius: 10px;
-  overflow: hidden;
-  border: 1px solid rgba(167, 139, 250, 0.2);
-}
-
-.case-modal-screenshot img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
 .skillfuel-screen {
   min-height: 360px;
   padding: 25px;
@@ -1359,13 +1325,6 @@ textarea:focus-visible {
   box-shadow: 0 0 25px rgba(34, 211, 238, 0.15);
 }
 
-.project-team-text {
-  margin-top: 20px;
-  color: #9ca3af;
-  font-size: 10px;
-  letter-spacing: 3px;
-}
-
 @media (max-width: 950px) {
   .featured-project {
     grid-template-columns: 1fr;
@@ -1660,14 +1619,8 @@ textarea:focus-visible {
 }
 
 .contact-info h3 {
-  font-size: 30px;
-  margin-bottom: 15px;
-}
-
-.contact-info > p {
-  color: #a1a1aa;
-  line-height: 1.8;
-  margin-bottom: 35px;
+  font-size: 26px;
+  margin-bottom: 20px;
 }
 
 .contact-link-row {
@@ -1987,26 +1940,10 @@ textarea:focus-visible {
 
 .footer-brand p {
   max-width: 300px;
-  margin: 15px 0 22px;
+  margin: 15px 0 0;
   color: #92929e;
   font-size: 14px;
   line-height: 1.8;
-}
-
-.footer-availability {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  color: #a1a1aa;
-  font-size: 12px;
-}
-
-.footer-status-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #22c55e;
-  box-shadow: 0 0 12px #22c55e;
 }
 
 .footer-navigation,

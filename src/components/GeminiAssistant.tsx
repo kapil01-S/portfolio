@@ -27,7 +27,7 @@ const INITIAL_MESSAGE: AssistantMessage = {
   id: 'welcome',
   role: 'assistant',
   content:
-    "Hi! I'm Kapil's portfolio assistant. Ask me about his React & Django stack, the SkillFuel project, or how to get in touch.",
+    "Hi — ask me about Kapil's stack, the SkillFuel project, or how to reach him.",
 }
 
 const GeminiAssistant = forwardRef<GeminiAssistantHandle, GeminiAssistantProps>(
@@ -205,9 +205,7 @@ const GeminiAssistant = forwardRef<GeminiAssistantHandle, GeminiAssistantProps>(
             <div>
               <h3>Ask Kapil AI</h3>
               <span className="assistant-mode-pill">
-                {mode === 'gemini'
-                  ? 'Powered by Gemini 4 Hydrogen'
-                  : 'Portfolio Assistant · Preview Mode'}
+                {mode === 'gemini' ? 'Gemini AI' : 'Offline Preview'}
               </span>
             </div>
           </div>

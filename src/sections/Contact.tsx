@@ -125,29 +125,20 @@ const Contact = () => {
       >
         <div className="contact-container">
           <div className="contact-heading">
-            <p className="section-label">05 / GET IN TOUCH</p>
+            <p className="section-label">05 / CONTACT</p>
 
             <h2 id="contact-heading">
-              Have a project
-              <br />
-              in <span>mind?</span>
+              Get in <span>touch.</span>
             </h2>
 
             <p>
-              I&apos;m always interested in discussing new projects,
-              creative ideas and opportunities to be part of
-              something meaningful.
+              Open to internships, junior roles, and freelance web projects.
             </p>
           </div>
 
           <div className="contact-grid">
             <div className="contact-info">
-              <h3>Let&apos;s talk.</h3>
-
-              <p>
-                Whether you have a project, a question, or just
-                want to say hello, my inbox is always open.
-              </p>
+              <h3>Direct channels</h3>
 
               <div className="contact-link-row">
                 <a href={`mailto:${PROFILE.email}`} className="contact-link">
@@ -188,9 +179,7 @@ const Contact = () => {
 
                 <div>
                   <small>BASED IN</small>
-                  <strong>
-                    {PROFILE.location} <span aria-hidden="true">🇳🇵</span>
-                  </strong>
+                  <strong>{PROFILE.location}</strong>
                 </div>
               </div>
 
@@ -253,7 +242,7 @@ const Contact = () => {
 
             <form className="contact-form" onSubmit={handleSubmit}>
               <div className="form-heading">
-                <h3>Send me a message</h3>
+                <h3>Send a message</h3>
               </div>
 
               {/* Hidden honeypot field against automated spam */}

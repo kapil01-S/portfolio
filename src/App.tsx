@@ -69,7 +69,7 @@ function App() {
       <Navbar onOpenAssistant={() => openAssistantWithPrompt()} />
 
       <main id="main-content" tabIndex={-1}>
-        <Hero onOpenAssistant={openAssistantWithPrompt} />
+        <Hero />
         <About />
         <Skills />
         <Projects onAskAboutProject={openAssistantWithPrompt} />

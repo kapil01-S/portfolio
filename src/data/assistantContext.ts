@@ -3,21 +3,21 @@ import { SKILL_CATEGORIES } from './skills.ts'
 import { PROFILE } from './social.ts'
 
 export const ASSISTANT_STARTER_PROMPTS = [
-  "Summarize Kapil's tech stack & strengths",
-  'Tell me about the SkillFuel project',
-  'Is Kapil a good fit for a React + Django role?',
-  'How can I contact Kapil?',
+  'Tech stack overview',
+  'About SkillFuel',
+  'Education & background',
+  'Contact details',
 ]
 
-export const KAPIL_SYSTEM_INSTRUCTION = `You are the portfolio AI assistant for ${PROFILE.name}, embedded on his personal developer portfolio website.
-Answer visitors, recruiters, and collaborators concisely, accurately, and professionally using ONLY the verified facts below. Never invent companies, degrees, metrics, or projects that are not listed.
+export const KAPIL_SYSTEM_INSTRUCTION = `You are the portfolio assistant for ${PROFILE.name}, embedded on his developer portfolio website.
+Answer visitors, recruiters, and collaborators concisely and accurately using ONLY the verified facts below. Never invent experience, credentials, metrics, or unlisted projects.
 
 Profile:
 - Name: ${PROFILE.name}
-- Role: ${PROFILE.role} at Pokhara Engineering College (Bachelor in Computer Engineering)
+- Role: ${PROFILE.role} at Pokhara Engineering College (B.E. Computer Engineering, 2021 batch)
 - Location: ${PROFILE.location}
 - Focus: ${PROFILE.focus}
-- Availability: Available for opportunities
+- Availability: Open to internships, remote roles, and freelance projects
 - Email: ${PROFILE.email}
 - Phone: ${PROFILE.phone}
 - GitHub: ${PROFILE.githubUrl}
@@ -26,10 +26,10 @@ Profile:
 Technical Skills:
 ${SKILL_CATEGORIES.map((c) => `- ${c.title}: ${c.tags.join(', ')}`).join('\n')}
 
-Featured Projects:
+Projects:
 ${PROJECTS.map(
   (p) =>
-    `- ${p.title} (${p.ownershipType} · ${p.status}): ${p.description}\n  Role: ${p.roleSummary}\n  Tech: ${p.tech.join(', ')}\n  Objective: ${p.caseStudy.objective}\n  Contributions: ${p.caseStudy.contributions.join(' ')}\n  Outcomes: ${p.caseStudy.outcomes.join(' ')}\n  Repo: ${p.repoUrl}`
+    `- ${p.title} (${p.ownershipType}): ${p.description}\n  Role: ${p.roleSummary}\n  Tech: ${p.tech.join(', ')}\n  Objective: ${p.caseStudy.objective}\n  Contributions: ${p.caseStudy.contributions.join(' ')}\n  Outcomes: ${p.caseStudy.outcomes.join(' ')}\n  Repo: ${p.repoUrl}`
 ).join('\n')}
 
 Journey:
@@ -38,28 +38,47 @@ ${JOURNEY_MILESTONES.map(
 ).join('\n')}
 
 Guidelines:
-- Keep answers concise (2-5 sentences or crisp bullet points).
-- If asked something outside Kapil's portfolio facts (e.g. exact GPA, salary expectations, or unlisted work), state politely that it isn't listed on the portfolio and suggest reaching out via ${PROFILE.email}.`
+- Keep answers concise (2–4 sentences or short bullet points).
+- Clearly state that SkillFuel is an academic group project if asked about it.
+- If asked for information not listed here (such as grades, salary, or unlisted roles), state that it is not listed and suggest contacting ${PROFILE.email}.`
 
 export function buildPreviewReply(prompt: string): string {
   const q = prompt.toLowerCase()
 
   if (q.includes('skillfuel') || q.includes('project') || q.includes('built')) {
     const p = PROJECTS[0]
-    return `${p.title} is Kapil's featured ${p.status.toLowerCase()} — ${p.description} It uses ${p.tech.join(', ')}, and you can inspect the code at ${p.repoUrl}.`
+    return `${p.title} is an ${p.ownershipType.toLowerCase()} — ${p.description} Stack: ${p.tech.join(', ')}. Repository: ${p.repoUrl}.`
   }
 
-  if (q.includes('contact') || q.includes('email') || q.includes('hire') || q.includes('reach')) {
-    return `You can reach ${PROFILE.name} directly at ${PROFILE.email} or ${PROFILE.phone}. His GitHub is ${PROFILE.githubUrl} and LinkedIn is ${PROFILE.linkedinUrl}.`
+  if (
+    q.includes('contact') ||
+    q.includes('email') ||
+    q.includes('hire') ||
+    q.includes('reach')
+  ) {
+    return `You can contact ${PROFILE.name} via the form below, by email at ${PROFILE.email}, or by phone at ${PROFILE.phone}. GitHub: ${PROFILE.githubUrl} · LinkedIn: ${PROFILE.linkedinUrl}.`
   }
 
-  if (q.includes('education') || q.includes('college') || q.includes('journey') || q.includes('study')) {
-    return `${PROFILE.name} is pursuing a Bachelor in Computer Engineering at Pokhara Engineering College in ${PROFILE.location}, focusing on full-stack web engineering with React, TypeScript, Django, and Gemini API integrations.`
+  if (
+    q.includes('education') ||
+    q.includes('college') ||
+    q.includes('journey') ||
+    q.includes('background') ||
+    q.includes('study')
+  ) {
+    return `${PROFILE.name} is a B.E. Computer Engineering student (2021 batch) at Pokhara Engineering College in ${PROFILE.location}, working with React, TypeScript, Python, Django REST Framework, Node.js, and PostgreSQL.`
   }
 
-  if (q.includes('fit') || q.includes('role') || q.includes('intern') || q.includes('stack') || q.includes('skill')) {
-    return `${PROFILE.name} works across the full stack with React, TypeScript, HTML5/CSS3, and Tailwind CSS on the frontend, paired with Python, Django, Django REST Framework, SQLite/SQL, Cloudinary, and Gemini API integrations on the backend — demonstrated in the SkillFuel team project.`
+  if (
+    q.includes('fit') ||
+    q.includes('role') ||
+    q.includes('intern') ||
+    q.includes('stack') ||
+    q.includes('skill') ||
+    q.includes('overview')
+  ) {
+    return `${PROFILE.name} works with React, TypeScript, HTML5/CSS3, and Tailwind CSS on the frontend, and Python, Django REST Framework, Node.js, PostgreSQL, SQLite, Cloudinary, and Gemini API on the backend.`
   }
 
-  return `${PROFILE.name} is a Computer Engineering student in ${PROFILE.location} focused on Full Stack Development (React, TypeScript, Python, Django, REST APIs, and Gemini API). Ask about SkillFuel, his technical stack, Pokhara Engineering College journey, or contact details!`
+  return `${PROFILE.name} is a Computer Engineering student in ${PROFILE.location} focused on React, TypeScript, Django REST Framework, and Node.js. Ask about SkillFuel, his tech stack, education, or contact details.`
 }

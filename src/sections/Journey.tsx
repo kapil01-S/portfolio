@@ -11,16 +11,11 @@ const Journey = () => {
       >
         <div className="journey-container">
           <div className="journey-heading">
-            <p className="section-label">04 / MY JOURNEY</p>
+            <p className="section-label">04 / JOURNEY</p>
 
             <h2 id="journey-heading">
-              The path I&apos;m <span>building.</span>
+              Education &amp; <span>Milestones.</span>
             </h2>
-
-            <p>
-              Every project, every challenge and every line of code
-              is part of my journey in technology.
-            </p>
           </div>
 
           <div className="timeline">

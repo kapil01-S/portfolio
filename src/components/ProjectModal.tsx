@@ -55,17 +55,6 @@ const ProjectModal = ({
         </div>
 
         <div className="case-modal-body">
-          {project.screenshot && (
-            <div className="case-modal-screenshot">
-              <img
-                src={project.screenshot}
-                alt={project.screenshotAlt || `${project.title} screenshot`}
-                loading="lazy"
-                decoding="async"
-              />
-            </div>
-          )}
-
           <section className="case-block">
             <h3>Objective</h3>
             <p>{project.caseStudy.objective}</p>
@@ -91,7 +80,7 @@ const ProjectModal = ({
           </section>
 
           <section className="case-block">
-            <h3>Challenges &amp; Solutions</h3>
+            <h3>Challenges</h3>
             <ul>
               {project.caseStudy.challenges.map((item) => (
                 <li key={item}>{item}</li>
@@ -100,7 +89,7 @@ const ProjectModal = ({
           </section>
 
           <section className="case-block">
-            <h3>Outcomes &amp; Learnings</h3>
+            <h3>Outcomes</h3>
             <ul>
               {project.caseStudy.outcomes.map((item) => (
                 <li key={item}>{item}</li>
@@ -109,7 +98,7 @@ const ProjectModal = ({
           </section>
 
           <section className="case-block">
-            <h3>Technology Stack</h3>
+            <h3>Stack</h3>
             <div className="project-tech">
               {project.tech.map((item) => (
                 <span key={item}>{item}</span>

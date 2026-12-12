@@ -17,14 +17,9 @@ const Footer = ({ onOpenInbox }: FooterProps) => {
             </a>
 
             <p>
-              Building digital experiences through creativity,
-              technology and continuous learning.
+              Full-Stack Developer · Computer Engineering Student in Pokhara,
+              Nepal.
             </p>
-
-            <div className="footer-availability">
-              <span className="footer-status-dot" aria-hidden="true"></span>
-              Available for opportunities
-            </div>
           </div>
 
           <div className="footer-navigation">
@@ -78,9 +73,6 @@ const Footer = ({ onOpenInbox }: FooterProps) => {
           <span>© {CURRENT_YEAR} KAPIL SIGDEL</span>
           <span>POKHARA, NEPAL · UTC+5:45</span>
           <div className="footer-bottom-right">
-            <span>
-              MADE IN NEPAL <span aria-hidden="true">🇳🇵</span>
-            </span>
             <button
               type="button"
               className="footer-owner-link"

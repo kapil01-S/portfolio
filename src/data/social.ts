@@ -2,11 +2,9 @@ import type { NavLink } from '../types/index.ts'
 
 export const PROFILE = {
   name: 'Kapil Sigdel',
-  initials: 'KS',
   role: 'Computer Engineering Student',
-  focus: 'Full Stack Development',
+  focus: 'Full-Stack Web Development',
   location: 'Pokhara, Nepal',
-  currently: '2021 Batch • Building & Learning',
   email: 'kapilsigdel121@gmail.com',
   phone: '+977 9869554527',
   phoneHref: '+9779869554527',
